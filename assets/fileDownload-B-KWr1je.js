@@ -1,0 +1,1 @@
+async function d(t,n){try{const e=await fetch(t);if(!e.ok)throw new Error("檔案下載失敗");const c=await e.blob(),o=document.createElement("a"),r=URL.createObjectURL(c);o.href=r,o.download=n||"download",o.style.display="none",document.body.appendChild(o),o.click(),document.body.removeChild(o),URL.revokeObjectURL(r)}catch(e){throw console.error("下載失敗:",e),new Error("檔案下載失敗")}}export{d};
